@@ -5,7 +5,7 @@
     "scheme": "ultrasms",
     "version": "0.1.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "android": {
       "package": "com.b2gogoi.ultrasms",
@@ -15,15 +15,12 @@
         "android.permission.RECEIVE_SMS",
         "android.permission.SEND_SMS",
         "android.permission.RECEIVE_MMS",
-        "android.permission.READ_PHONE_STATE",
         "android.permission.READ_CONTACTS"
-      ],
-      "adaptiveIcon": {
-        "backgroundColor": "#101820"
-      }
+      ]
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "./plugins/withSmsManifest"
     ]
   }
 }
