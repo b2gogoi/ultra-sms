@@ -1,7 +1,6 @@
 const { withAndroidManifest } = require("@expo/config-plugins");
 
-const ANDROID = "http://schemas.android.com/apk/res/android";
-const attr = (name) => `{${ANDROID}}${name}`;
+const attr = (name) => `android:${name}`;
 
 function ensureIntentFilter(component, actions, categories = [], data = []) {
   component["intent-filter"] = component["intent-filter"] || [];
