@@ -1,42 +1,48 @@
 # Ultra SMS
 
-A personal Android SMS client for the Samsung Galaxy S24 Ultra. The intended distribution is a locally installed APK; this project is not being prepared for Play Store publication.
+A personal Android SMS client for the Samsung Galaxy S24 Ultra. The target is a locally installed APK, not Play Store distribution.
 
-## Technology
+## Stack
 
-- Expo + React Native + TypeScript for the application UI.
-- Kotlin / Android native code for SMS, MMS, telephony and default-SMS-app integration.
-- Expo prebuild / development build (Expo Go is not sufficient for SMS APIs).
+- Expo SDK 54, React Native and TypeScript for the UI.
+- A local Expo module with Kotlin for Android telephony APIs.
+- A config plugin adds the manifest components required for the Android SMS role.
 
-## Current status
+## Current implementation
 
-This is the initial application scaffold. It contains the Expo Router entry point and an inbox UI shell. It does **not** yet read, receive or send real messages, and it is not yet eligible to become the system's default SMS app.
+- Inbox UI backed by recent SMS Provider rows.
+- Conversation view and text compose/reply.
+- Default SMS role status and role-request launcher.
+- Kotlin SMS provider query, multipart send, and SMS_DELIVER persistence receiver.
+- Manifest declarations for SMS_DELIVER, WAP_PUSH_DELIVER, SENDTO and RESPOND_VIA_MESSAGE.
 
-## Development
+MMS handling is **not implemented** yet. The WAP push receiver is currently only a role-manifest endpoint. Delivery callbacks, multi-SIM selection, contacts, notifications and a complete external respond-via-message flow remain future work. The code has not yet been compiled or tested on a physical S24 Ultra.
 
-Requirements: Node.js LTS, Android Studio, Android SDK, and a JDK version supported by the installed Android Gradle Plugin.
+## Build locally
+
+Requirements: Node.js LTS, Android Studio, Android SDK and a compatible JDK.
 
 ```bash
 npm install
-npx expo prebuild --platform android
+npx expo prebuild --clean --platform android
 npx expo run:android
 ```
 
-Connect the S24 Ultra with USB debugging enabled, or use an Android emulator.
+Connect the Galaxy S24 Ultra with USB debugging enabled. This is a native Android project: Expo Go cannot load the Kotlin SMS module.
 
-## Implementation roadmap
+After installation, open Ultra SMS and request the Android default SMS role. Select Ultra SMS in the system dialog, return to the app, and grant the requested runtime permissions. Android may restrict SMS permissions depending on the installation path and role state.
 
-1. Add a Kotlin native module for querying the SMS provider and sending SMS.
-2. Implement the Android SMS role requirements: SMS_DELIVER and WAP_PUSH_DELIVER receivers, respond-via-message service, SENDTO handling, and required provider/manifest declarations.
-3. Request the Android SMS role using RoleManager and request runtime permissions at the correct point in the onboarding flow.
-4. Build conversation threads, compose/reply, contacts, delivery state, notifications, search and unread state.
-5. Add MMS support and validate behavior on the S24 Ultra / One UI.
-6. Produce and install a signed release APK.
+## Release APK
 
-## Important Android constraint
+Once the debug build is verified on the device, configure Android release signing and build:
 
-A complete default SMS handler is more than an app that can call `SmsManager`. Android expects the app to declare and correctly implement the required SMS/MMS components before the user can assign the SMS role. Do not set this app as the default handler until those components are implemented and tested.
+```bash
+cd android
+./gradlew assembleRelease
+```
+
+The APK is produced under `android/app/build/outputs/apk/release/`.
 
 ## Privacy
 
-SMS and contact access are highly sensitive. Keep message content on-device, avoid analytics and cloud sync by default, and do not log message bodies or phone numbers.
+SMS and contacts are highly sensitive. Message content stays on-device. Do not add analytics, cloud sync or message-body logging without an explicit product decision.
