@@ -12,15 +12,14 @@
       "versionCode": 1,
       "permissions": [
         "android.permission.READ_SMS",
+        "android.permission.WRITE_SMS",
         "android.permission.RECEIVE_SMS",
         "android.permission.SEND_SMS",
         "android.permission.RECEIVE_MMS",
+        "android.permission.RECEIVE_WAP_PUSH",
         "android.permission.READ_CONTACTS"
       ]
     },
-    "plugins": [
-      "expo-router",
-      "./plugins/withSmsManifest"
-    ]
+    "plugins": ["expo-router", "./plugins/withSmsManifest"]
   }
 }
