@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Ultra SMS",
+    "slug": "ultra-sms",
+    "scheme": "ultrasms",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.b2gogoi.ultrasms",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.READ_SMS",
+        "android.permission.RECEIVE_SMS",
+        "android.permission.SEND_SMS",
+        "android.permission.RECEIVE_MMS",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.READ_CONTACTS"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#101820"
+      }
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
