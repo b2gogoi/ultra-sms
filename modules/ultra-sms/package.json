@@ -1,0 +1,11 @@
+{
+  "name": "ultra-sms-native",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/UltraSms.ts",
+  "types": "src/UltraSms.ts",
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "*"
+  }
+}
